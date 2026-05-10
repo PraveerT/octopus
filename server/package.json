@@ -1,0 +1,18 @@
+{
+  "name": "octopus-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mobile PWA front-end for the pi coding agent — server",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "node --watch index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

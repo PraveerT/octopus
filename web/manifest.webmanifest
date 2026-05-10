@@ -1,0 +1,14 @@
+{
+  "name": "Octopus",
+  "short_name": "Octopus",
+  "description": "Mobile chat front-end for the pi coding agent",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

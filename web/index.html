@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Octopus" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Octopus</title>
+  </head>
+  <body>
+    <div id="login" class="screen">
+      <form id="login-form" class="login-card">
+        <div class="brand">
+          <span class="brand-glyph">🐙</span>
+          <h1>Octopus</h1>
+        </div>
+        <p class="muted">Mobile front-end for the <code>pi</code> coding agent.</p>
+        <label>
+          <span>Password</span>
+          <input id="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="submit" id="login-btn">Sign in</button>
+        <p id="login-error" class="error" hidden></p>
+      </form>
+    </div>
+
+    <div id="app" class="screen" hidden>
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn" aria-label="Menu">≡</button>
+        <div class="title">
+          <strong>pi</strong>
+          <span id="status-dot" class="status-dot offline" title="Disconnected"></span>
+          <span id="status-text" class="muted">connecting…</span>
+        </div>
+        <button id="new-btn" class="icon-btn" aria-label="New session" title="New session">+</button>
+      </header>
+
+      <main id="messages" class="messages" aria-live="polite"></main>
+
+      <div id="queue-banner" class="queue-banner" hidden></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Message pi…"
+          enterkeyhint="send"
+        ></textarea>
+        <button type="button" id="abort-btn" class="abort-btn" hidden title="Abort">■</button>
+        <button type="submit" id="send-btn" class="send-btn" aria-label="Send">↑</button>
+      </form>
+    </div>
+
+    <div id="drawer" class="drawer" hidden>
+      <div class="drawer-panel">
+        <h2>Settings</h2>
+        <label class="row">
+          <span>Model</span>
+          <select id="model-select"><option>(loading)</option></select>
+        </label>
+        <label class="row">
+          <span>Thinking</span>
+          <select id="thinking-select">
+            <option value="off">off</option>
+            <option value="minimal">minimal</option>
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+            <option value="xhigh">xhigh</option>
+          </select>
+        </label>
+        <div class="row stat">
+          <span>cwd</span>
+          <code id="cwd-text" class="muted">—</code>
+        </div>
+        <div class="row stat">
+          <span>tokens</span>
+          <code id="tokens-text" class="muted">—</code>
+        </div>
+        <button id="new-session-btn">New session</button>
+        <button id="logout-btn" class="danger">Sign out</button>
+        <button id="drawer-close" class="ghost">Close</button>
+      </div>
+      <div class="drawer-scrim" id="drawer-scrim"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

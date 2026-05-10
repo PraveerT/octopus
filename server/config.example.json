@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy to config.json (gitignored) and set a strong password. Or use env OCTOPUS_PASSWORD instead.",
+  "password": "change-me"
+}
